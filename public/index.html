@@ -91,6 +91,49 @@
   </style>
 </head>
 <body class="font-sans-clean antialiased bg-[#FBFBFC] dark:bg-[#080B11] text-slate-800 dark:text-slate-200 transition-colors duration-300 min-h-screen p-4 md:p-8" id="bodyRoot">
+
+  <!-- ============================================================================== -->
+  <!-- DESKTOP ACCESS GATE: MOBILE PHONE ONLY ENFORCEMENT                             -->
+  <!-- ============================================================================== -->
+  <div id="desktopDeviceNotice" class="hidden md:flex fixed inset-0 z-50 bg-slate-950 text-white flex-col items-center justify-center p-6 text-center overflow-y-auto">
+    <div class="max-w-md w-full mx-auto p-8 rounded-3xl bg-slate-900/90 border border-slate-800 shadow-2xl flex flex-col items-center backdrop-blur-md">
+      <!-- Arctice Logo -->
+      <div class="w-16 h-16 rounded-2xl bg-white/10 border border-slate-700 p-2.5 mb-4 flex items-center justify-center shadow-inner">
+        <img src="logo.png" alt="Arctice Logo" class="w-full h-full object-contain invert" />
+      </div>
+      
+      <span class="text-[10px] font-bold uppercase tracking-widest text-sky-400 bg-sky-950/80 px-3 py-1 rounded-full border border-sky-800/80 mb-3">
+        Mobile Device Required
+      </span>
+      
+      <h2 class="text-2xl font-black tracking-tight text-white mb-2">Sync-in Student Pass</h2>
+      
+      <p class="text-xs text-slate-300 mb-6 leading-relaxed">
+        This student attendance pass is exclusively available on mobile phones (<strong class="text-white">Android</strong> &amp; <strong class="text-white">iPhone</strong>). Please scan the QR code below with your phone camera to open your pass.
+      </p>
+
+      <!-- Dynamic QR Code to open sync-in on phone -->
+      <div class="p-3 bg-white rounded-2xl shadow-xl mb-3">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&amp;margin=4&amp;data=https%3A%2F%2Fdunkedoreo-cloud.github.io%2Fsync-in%2F" alt="Scan QR to open Student Pass" class="w-44 h-44 rounded-lg" />
+      </div>
+      <span class="text-[11px] text-slate-400 font-medium mb-6 flex items-center gap-1.5">
+        <svg class="w-4 h-4 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+        <span>Scan with your camera or QR scanner</span>
+      </span>
+
+      <div class="w-full space-y-2.5">
+        <a href="https://dunkedoreo-cloud.github.io/sync_in_admin/" class="w-full py-2.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs tracking-tight transition-all flex items-center justify-center gap-2 shadow-xs">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><rect x="2" y="3" width="20" height="14" rx="2" stroke-width="2"/><line x1="2" y1="20" x2="22" y2="20" stroke-width="2"/></svg>
+          <span>Faculty / Admin? Open Desktop Suite</span>
+        </a>
+        <button onclick="bypassDesktopNotice()" class="w-full py-2 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs tracking-tight transition-all border border-slate-700">
+          Preview Mobile UI in Window
+        </button>
+      </div>
+    </div>
+  </div>
+
+
   <!-- ==================== GLOBAL TOAST NOTIFICATION CONTAINER ==================== -->
   <div id="toastContainer" class="fixed top-5 right-5 z-[100] flex flex-col gap-2.5 pointer-events-none max-w-sm w-full"></div>
 
@@ -330,43 +373,39 @@
   <!-- MAIN APPLICATION SHELL (VISIBLE ONCE AUTHENTICATED)                            -->
   <!-- ============================================================================== -->
   <div id="appMainView" class="hidden transition-all duration-300" style="display: none;">
-<header class="max-w-7xl mx-auto mb-8 flex flex-col sm:flex-row items-center justify-between gap-4 py-3 px-6 bg-white/90 dark:bg-slate-900/80 backdrop-blur-md rounded-2xl border hairline-border border-slate-200/80 dark:border-slate-800 shadow-[0_2px_12px_rgba(0,0,0,0.02)]">
+<header class="w-full max-w-md mx-auto sticky top-0 z-30 flex items-center justify-between py-2.5 px-4 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b hairline-border border-slate-200/80 dark:border-slate-800 shadow-xs mb-2">
     <!-- Brand Title & Official Logo -->
-    <div class="flex items-center gap-3 shrink-0">
-      <div class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800/80 p-1 flex items-center justify-center border border-slate-200/80 dark:border-slate-700/80 shrink-0">
+    <div class="flex items-center gap-2.5">
+      <div class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 p-1 flex items-center justify-center border border-slate-200 dark:border-slate-700 shrink-0">
         <img src="logo.png" alt="Arctice Logo" class="w-full h-full object-contain dark:invert select-none" />
       </div>
-      <div class="flex items-center gap-2 whitespace-nowrap">
-        <span class="text-base font-black tracking-wider text-slate-900 dark:text-white">ARCTICE</span>
-        <span class="text-xs font-bold text-sky-600 dark:text-sky-400 bg-sky-50 dark:bg-sky-950/60 px-2 py-0.5 rounded-md border border-sky-200/60 dark:border-sky-800/60 tracking-tight">Sync-in</span>
+      <div class="flex items-center gap-1.5 whitespace-nowrap">
+        <span class="text-sm font-black tracking-wider text-slate-900 dark:text-white">ARCTICE</span>
+        <span class="text-[10px] font-bold text-sky-600 dark:text-sky-400 bg-sky-50 dark:bg-sky-950/60 px-2 py-0.5 rounded-full border border-sky-200 dark:border-sky-800">Student Pass</span>
       </div>
     </div>
 
-    <!-- Clean Controls (Search, Notifications, Theme & Active User Session) -->
-    <div class="flex items-center gap-2">
-      <!-- Search Button -->
+    <!-- Clean Controls (Search, Notifications, Theme & Sign Out) -->
+    <div class="flex items-center gap-1.5">
       <button onclick="openSearchModal()" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center transition-all shadow-xs" title="Search events & records">
         <svg class="w-4 h-4 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
       </button>
 
-      <!-- Notifications Bell Button with unread badge -->
       <button onclick="openNotificationsModal()" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center transition-all shadow-xs relative" title="Notifications & Activity Log">
         <svg class="w-4 h-4 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
-        <span id="notifBadgeCounter" class="absolute -top-1 -right-1 w-4 h-4 bg-rose-500 text-white rounded-full text-[9px] font-bold flex items-center justify-center">3</span>
+        <span id="notifBadgeCounter" class="absolute -top-1 -right-1 w-3.5 h-3.5 bg-slate-700 text-white rounded-full text-[8.5px] font-bold flex items-center justify-center">3</span>
       </button>
 
-      <!-- Theme Switcher (Light & Dark Mode) -->
-      <div class="flex items-center bg-slate-100 dark:bg-slate-800/80 p-0.5 rounded-xl border hairline-border border-slate-200/60 dark:border-slate-700/60 text-xs">
-        <button id="btnLightMode" onclick="setTheme('light')" class="px-2.5 py-1.5 rounded-lg transition-all flex items-center gap-1.5 font-medium text-[11px] text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white" title="Switch to Light Mode">
-          <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+      <div class="flex items-center bg-slate-100 dark:bg-slate-800 p-0.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs">
+        <button id="btnLightMode" onclick="setTheme('light')" class="p-1.5 rounded-lg transition-all flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white" title="Switch to Light Mode">
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
         </button>
-        <button id="btnDarkMode" onclick="setTheme('dark')" class="px-2.5 py-1.5 rounded-lg transition-all flex items-center gap-1.5 font-medium text-[11px] text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white" title="Switch to Dark Mode">
-          <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        <button id="btnDarkMode" onclick="setTheme('dark')" class="p-1.5 rounded-lg transition-all flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white" title="Switch to Dark Mode">
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
         </button>
       </div>
 
-      <!-- Minimalist Monochrome Exit/Back Icon Button (No Text, No Red Color) -->
-      <div id="activeUserHeaderChip" class="flex items-center pl-2 border-l border-slate-200 dark:border-slate-700">
+      <div id="activeUserHeaderChip" class="flex items-center pl-1 border-l border-slate-200 dark:border-slate-700">
         <span id="activeUserNameDisplay" class="hidden">User</span>
         <button onclick="logoutSession()" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center transition-all shadow-xs cursor-pointer" title="Sign Out / Back" aria-label="Sign Out">
           <svg class="w-4 h-4 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -374,22 +413,11 @@
           </svg>
         </button>
       </div>
+    </div>
   </header>
 
   <!-- SUB-HERO (Clean, Upright, Non-Italic Typography) -->
-  <div class="max-w-4xl mx-auto mb-6 text-center px-4" id="subHeroSection">
-    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-950/60 border hairline-border border-sky-200 dark:border-sky-800 text-sky-700 dark:text-sky-300 text-[11px] font-semibold mb-2 shadow-2xs">
-      <span class="w-1.5 h-1.5 rounded-full bg-sky-500 animate-pulse"></span>
-      <span id="heroSubtitle">University Event Tracking &amp; Student Portal</span>
-    </div>
-    <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 dark:text-white tracking-tight" id="heroTitle">
-      Effortless Time In &amp; Time Out verification.
-    </h2>
-    <p class="mt-1.5 text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-lg mx-auto leading-relaxed" id="heroDescription">
-      Sleek contactless QR passes for <span class="text-slate-700 dark:text-slate-300 font-semibold">Himamat</span> and <span class="text-slate-700 dark:text-slate-300 font-semibold">Strands of Love</span>.
-    </p>
-  </div>
-
+  <div class="hidden" style="display:none !important;" id="subHeroSection" aria-hidden="true"></div>
   <!-- ============================================================================== -->
   <!-- ROLE 1 CONTAINER: STUDENT RESPONSIVE WEB INTERFACE                             -->
   <!-- ============================================================================== -->
@@ -402,25 +430,12 @@
     </div>
 
     <!-- Responsive View Segmented Navigation (Mobile & Desktop) -->
-    <div class="max-w-xl mx-auto mb-6 px-3">
-      <div id="phoneScreenTabs" class="flex items-center bg-slate-100/90 dark:bg-slate-800/80 p-1 rounded-2xl border hairline-border border-slate-200/60 dark:border-slate-700/60 text-xs w-full justify-between shadow-xs">
-        <button onclick="setView('screen1')" id="btnView1" class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-slate-700/90 text-slate-900 dark:text-white shadow-xs font-bold text-[11px] sm:text-xs flex items-center justify-center gap-1.5 transition-all">
-          <svg class="w-3.5 h-3.5 text-current shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-          <span>Events Hub</span>
-        </button>
-        <button onclick="setView('screen2')" id="btnView2" class="flex-1 px-3 py-2 rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 font-semibold text-[11px] sm:text-xs flex items-center justify-center gap-1.5 transition-all">
-          <svg class="w-3.5 h-3.5 text-current shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>
-          <span>Digital QR Pass</span>
-        </button>
-        <button onclick="setView('screen3')" id="btnView3" class="flex-1 px-3 py-2 rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 font-semibold text-[11px] sm:text-xs flex items-center justify-center gap-1.5 transition-all">
-          <svg class="w-3.5 h-3.5 text-current shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-          <span>Clearance &amp; Hub</span>
-        </button>
-      </div>
+    <div id="phoneScreenTabs" class="hidden" style="display:none !important;" aria-hidden="true">
+      <button id="btnView1"></button><button id="btnView2"></button><button id="btnView3"></button>
     </div>
 
     <!-- MAIN APP CONTENT CONTAINER (Responsive Web Card) -->
-    <main class="max-w-3xl mx-auto w-full mb-16 px-3 sm:px-4" id="phonesContainer">
+    <main class="max-w-md mx-auto w-full mb-16 px-3 pt-1" id="phonesContainer">
 
     <!-- ============================================== -->
     <!-- PHONE 1: EVENTS HUB (HIMAMAT & STRANDS OF LOVE)-->
@@ -435,8 +450,8 @@
         
 
         <!-- App Brand & Minimal Bell -->
-        <div class="px-2 flex items-center justify-between mb-4">
-          <span class="text-xs font-semibold text-slate-400 dark:text-slate-500 tracking-tight">Sync-in</span>
+        <div class="px-2 flex items-center justify-end mb-2 hidden">
+          <span class="text-xs font-semibold text-slate-400 dark:text-slate-500 tracking-tight"></span>
           <button class="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors p-1">
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
           </button>
@@ -724,8 +739,7 @@
         
 
         <!-- App Brand & Checkpoint Tag -->
-        <div class="px-2 flex items-center justify-between mb-2">
-          <span class="text-xs font-semibold text-slate-400 dark:text-slate-500 tracking-tight">Sync-in</span>
+        <div class="px-2 flex items-center justify-end mb-2">
           <span id="activeEventBadge" class="text-[10px] font-bold text-sky-600 dark:text-sky-400 bg-sky-50 dark:bg-sky-950/60 px-2 py-0.5 rounded-full">
             Himamat • Gate 2 Scanner
           </span>
@@ -909,8 +923,7 @@
         
 
         <!-- TOP APP NAVIGATION -->
-        <div class="px-2 flex items-center justify-between mb-2">
-          <span class="text-xs font-semibold text-slate-400 dark:text-slate-500 tracking-tight">Sync-in</span>
+        <div class="px-2 flex items-center justify-end mb-2">
           <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-full">User Profile</span>
           <button class="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
@@ -1286,33 +1299,14 @@
   </main>
 
   <!-- ARCHITECTURE BREAKDOWN FOR SENIOR DEVELOPERS -->
-  <section class="max-w-4xl mx-auto bg-white dark:bg-slate-900/80 rounded-2xl p-6 border hairline-border border-slate-200/80 dark:border-slate-800 shadow-[0_4px_24px_rgba(0,0,0,0.02)]">
-    <div class="flex items-center gap-2 mb-4">
-      <span class="w-2 h-2 rounded-full bg-sky-500"></span>
-      <h4 class="text-xs uppercase tracking-widest font-semibold text-slate-800 dark:text-slate-200">Event Checkpoint Architecture</h4>
-    </div>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-      <div>
-        <p class="font-semibold text-slate-800 dark:text-slate-200 mb-1">1. Dual-Timestamp Verification</p>
-        <p>Both <strong>Himamat</strong> and <strong>Strands of Love</strong> require discrete <em>Time In</em> and <em>Time Out</em> timestamps to validate genuine active participation rather than quick attendance-spoofing.</p>
-      </div>
-      <div>
-        <p class="font-semibold text-slate-800 dark:text-slate-200 mb-1">2. Dynamic Rolling QR Token</p>
-        <p>12-second rolling cryptographic token bound to student ID <code class="text-sky-600 font-mono">#112551A27G</code>, preventing screenshot forwarding across attendees at busy event gates.</p>
-      </div>
-      <div>
-        <p class="font-semibold text-slate-800 dark:text-slate-200 mb-1">3. Minimalist Aesthetic Restraint</p>
-        <p>White &amp; light blue palette, clean natural cards, 0.75px hairline borders, and refined upright sans typography matching luxury mobile design standards.</p>
-      </div>
-    </div>
-  </section>
+  <section class="hidden" style="display:none !important;" aria-hidden="true"></section>
   </div>
   <!-- END OF ROLE 1: STUDENT VIEW -->
 
   <!-- ============================================================================== -->
   <!-- ROLE 2 CONTAINER: FACULTY / TEACHER PORTAL (OPTIMIZED FOR TABLETS & LAPTOPS)     -->
   <!-- ============================================================================== -->
-  <div id="roleViewFaculty" class="hidden max-w-5xl mx-auto mb-16 space-y-4">
+  <div id="roleViewFaculty" class="hidden" style="display:none !important;" aria-hidden="true">
     <!-- Tablet & Laptop Optimization Notice -->
     <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-50 dark:bg-slate-900 border hairline-border border-slate-200 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300">
       <div class="flex items-center gap-2.5">
@@ -3312,6 +3306,22 @@
     let currentDeviceMode = (window.innerWidth < 768) ? 'phone' : 'laptop';
     let currentScreenView = 'screen1';
 
+    
+    function bypassDesktopNotice() {
+      const notice = document.getElementById('desktopDeviceNotice');
+      if (notice) {
+        notice.classList.add('!hidden');
+        notice.style.display = 'none';
+      }
+      sessionStorage.setItem('syncin_desktop_preview', 'true');
+    }
+
+    if (sessionStorage.getItem('syncin_desktop_preview') === 'true') {
+      window.addEventListener('DOMContentLoaded', () => {
+        bypassDesktopNotice();
+      });
+    }
+  
     function setDeviceMode(mode) {
       currentDeviceMode = mode;
       const bPhone = document.getElementById('btnDevicePhone');
@@ -3328,7 +3338,7 @@
       });
 
       if (container) {
-        container.className = 'w-full max-w-3xl mx-auto mb-16 px-3 sm:px-4';
+        container.className = 'w-full max-w-md mx-auto mb-16 px-3 pt-1';
       }
       if (tabs) tabs.classList.remove('hidden');
 
